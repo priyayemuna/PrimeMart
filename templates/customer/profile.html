@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Prime Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #6366f1;
+            --accent-soft: #eef2ff;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --danger: #ff4757;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 40px 5%;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* --- Sidebar & User Card --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .user-card {
+            background: var(--surface);
+            padding: 30px 20px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 auto 15px;
+        }
+
+        .user-card h3 { font-size: 18px; font-weight: 800; }
+        .user-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+
+        .status-badge {
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            background: var(--surface);
+            padding: 15px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-bottom: 4px;
+        }
+
+        .nav-link i { font-size: 18px; width: 24px; text-align: center; }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .nav-link.logout { color: var(--danger); margin-top: 10px; }
+        .nav-link.logout:hover { background: #fff1f2; }
+
+        /* --- Profile Section --- */
+        .profile-section {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .profile-section h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group { margin-bottom: 25px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Styling the Django form widgets */
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            background: #fcfdfe;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .save-btn {
+            background: var(--accent);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-container { grid-template-columns: 1fr; }
+            .sidebar { flex-direction: row; flex-wrap: wrap; }
+            .user-card, .nav-menu { flex: 1; min-width: 280px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+{% include "customer/navbar.html" %}
+
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="user-card">
+            <div class="avatar-circle">
+                {{ request.user.username|slice:":1"|upper }}
+            </div>
+            <h3>{{ request.user.first_name|default:request.user.username }}</h3>
+            <p>{{ request.user.email }}</p>
+            <span class="status-badge"><i class="fas fa-crown"></i> Prime Member</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="{% url 'index' %}" class="nav-link">
+                <i class="fas fa-store"></i> Shop Home
+            </a>
+            <a href="{% url 'dashboard_view' %}" class="nav-link">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="{% url 'profile_view' %}" class="nav-link active">
+                <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="{% url 'wishlist_view' %}" class="nav-link">
+                <i class="fas fa-heart"></i> My Wishlist
+            </a>
+            <a href="{% url 'cart_view' %}" class="nav-link">
+                <i class="fas fa-shopping-bag"></i> My Cart
+            </a>
+            <a href="{% url 'user_logout' %}" class="nav-link logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <div class="profile-section">
+        <h2><i class="fas fa-id-card" style="color: var(--accent);"></i> Personal Account Settings</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    {{ user_form.first_name }}
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    {{ user_form.last_name }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                {{ user_form.email }}
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    {{ profile_form.phone }}
+                </div>
+                <div class="form-group">
+                    <label>Date Joined</label>
+                    <input type="text" value="{{ request.user.date_joined|date:'M d, Y' }}" disabled style="background: #f1f5f9; color: #94a3b8; cursor: not-allowed;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Shipping Address</label>
+                {{ profile_form.address }}
+            </div>
+
+            <button type="submit" class="save-btn">
+                Update Account Information
+            </button>
+        </form>
+    </div>
+</div>
+
+{% include "customer/messages.html" %}
+</body>
+</html>

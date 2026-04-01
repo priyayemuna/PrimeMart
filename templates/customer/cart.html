@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Prime Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #6366f1;
+            --accent-soft: #eef2ff;
+            --accent-dark: #4f46e5;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --danger: #ff4757;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 40px 5%;
+        }
+
+        .cart-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* --- Header & Progress --- */
+        .header-area {
+            grid-column: 1 / -1;
+            margin-bottom: 30px;
+        }
+
+        .header-area h2 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .free-shipping-bar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 70%; /* Example logic */
+            height: 100%;
+            background: var(--accent);
+        }
+
+        /* --- Cart Items --- */
+        .cart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .item-img {
+            width: 120px;
+            height: 120px;
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            padding: 10px;
+            object-fit: contain;
+        }
+
+        .item-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        /* --- Quantity Controls --- */
+        .qty-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            width: fit-content;
+            padding: 5px;
+            border-radius: 10px;
+            gap: 15px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover { background: var(--accent); color: white; }
+
+        .item-price-area {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .remove-link {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .remove-link:hover { color: var(--danger); }
+
+        /* --- Checkout Sidebar --- */
+        .order-summary {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 40px;
+        }
+
+        .order-summary h4 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .total-row {
+            border-top: 1px solid #f1f5f9;
+            margin-top: 20px;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .btn-checkout {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 25px;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .empty-cart {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px;
+            background: white;
+            border-radius: var(--radius-lg);
+        }
+
+        @media (max-width: 992px) {
+            .cart-wrapper { grid-template-columns: 1fr; }
+            .order-summary { order: -1; }
+        }
+    </style>
+</head>
+
+<body>
+{% include "customer/navbar.html" %}
+
+<div class="cart-wrapper">
+    {% if cart_items %}
+        <div class="cart-container">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <a href="{% url 'product_detail' item.product.name %}">
+                    {% if item.product.images.all %}
+                        <img src="{{ item.product.images.all.0.image_file.url }}" class="item-img" alt="{{ item.product.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/120?text=Prime+Mart" class="item-img">
+                    {% endif %}
+                </a>
+
+                <div class="item-info">
+                    <span style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;">In Stock</span>
+                    <h3>{{ item.product.name }}</h3>
+                    <p>Seller: Prime Retailer</p>
+                    
+                    <div class="qty-wrapper">
+                        <a href="{% url 'update_cart' item.product.id 'sub' %}" class="qty-btn"><i class="fas fa-minus"></i></a>
+                        <span style="font-weight: 700;">{{ item.quantity }}</span>
+                        <a href="{% url 'update_cart' item.product.id 'add' %}" class="qty-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+
+                <div class="item-price-area">
+                    <span class="price">₹{{ item.product.price|floatformat:0 }}</span>
+                    <a href="{% url 'remove_from_cart' item.product.id %}" class="remove-link">
+                        <i class="far fa-trash-alt"></i> Remove
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <aside class="order-summary">
+            <h4>Order Summary</h4>
+            <div class="summary-row">
+                <span>Subtotal ({{ cart_items|length }} items)</span>
+                <span>₹{{ total_amount }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span style="color: var(--text-muted);">Calculated next</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax</span>
+                <span>₹0</span>
+            </div>
+            
+            <div class="total-row">
+                <span>Total</span>
+                <span>₹{{ total_amount }}</span>
+            </div>
+
+            <a href="{% url 'checkout' %}" class="btn-checkout">Proceed to Checkout</a>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" height="20" style="opacity: 0.5; margin: 0 10px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="15" style="opacity: 0.5; margin: 0 10px;">
+            </div>
+        </aside>
+
+    {% else %}
+        <div class="empty-cart">
+            <i class="fas fa-shopping-basket" style="font-size: 60px; color: #cbd5e1; margin-bottom: 20px; display: block;"></i>
+            <h3 style="margin-bottom: 10px;">Your bag is empty</h3>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Looks like you haven't added anything to your cart yet.</p>
+            <a href="{% url 'index' %}" class="btn-checkout" style="display: inline-block; width: auto; padding: 15px 40px;">Back to Shop</a>
+        </div>
+    {% endif %}
+</div>
+
+{% include "customer/messages.html" %}
+</body>
+</html>

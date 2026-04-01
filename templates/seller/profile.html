@@ -1,0 +1,31 @@
+<!-- Profile -->
+<div class="profile" id="profile">
+    <div>
+        <div style="font-size:12px;color:var(--muted)">Welcome</div>
+        <div style="font-weight:600">{{ seller.name }}</div>
+    </div>
+    <div class="avatar">
+          <div class="reviewer-avatar">
+                            {{ user.username|first|upper }}
+                        </div>
+    </div>
+    <div class="menu" id="profileMenu">
+        <button><a href="{% url 'manage_profile' %}" class="block text-gray-700 hover:bg-red-100 px-4 py-2 rounded-lg">Manage Profile</a></button></button>
+        <button><a href="{% url 'seller_logout' %}" class="block text-gray-700 hover:bg-red-100 px-4 py-2 rounded-lg">Logout</a></button></button>
+    </div>
+</div>
+
+<style>
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #3b82f6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+</style>
